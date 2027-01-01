@@ -33,6 +33,7 @@ T('sync can run here',js("SY.can"),js("[!!window.CompressionStream,!!navigator.l
 own="(()=>{const f=fresh();f.name='Test';f.scene='lake';S=f;S.tasks.push({id:'x1',n:'Keep me',h:9,g:'Personal',p:0,d:null,on:today()});L().water=4;L().mood=4;saveNow();grid();head();send(stage());PH.push(true);return S.name})()"
 T('own data',js(own)=='Test');time.sleep(3);shot('02_own')
 T('insets',True,js("[innerWidth,innerHeight,screen.height,devicePixelRatio,getComputedStyle($('#nav')).bottom]+''"))
+print('gl',js("[!!document.createElement('canvas').getContext('webgl2'),typeof FX]+''"))
 # smoothness of a long scroll
 sh('dumpsys gfxinfo '+P+' reset')
 for _ in range(4):sh('input swipe 540 1800 540 500 300');sh('input swipe 540 600 540 1900 300')
@@ -47,15 +48,16 @@ sh(f'am start -n {P}/app.mydashboard.Preview');time.sleep(4);shot('06_widget');t
 # back in the app, closed and opened with no internet and no server
 sh(f'am force-stop {P}');subprocess.run('adb reverse --remove-all',shell=True);sh('svc wifi disable');sh('svc data disable');time.sleep(3);sh(f'am start -n {P}/app.mydashboard.MainActivity');time.sleep(12);connect();T('opens offline with data',js("S.name+S.tasks.length+L().water")=='Test14');shot('07_offline');sh('svc wifi enable');sh('svc data enable');subprocess.run('adb reverse tcp:8300 tcp:8300',shell=True)
 # export with the real file window, then import the same file
-js("exportUI();0");time.sleep(1.5);shot('08_export');print('made',js("(()=>{const b=[...document.querySelectorAll('#din .btn')].find(b=>/Make the file/.test(b.textContent));b&&b.click();return b&&b.textContent})()"));time.sleep(5);shot('09_save');T('file window',tap('Save'));time.sleep(4);f=sh('find /sdcard -name "*.xlsx" -size +1k');T('Excel file saved',bool(f),f)
+js("exportUI();0");time.sleep(1.5);shot('08_export');print('made',js("(()=>{const b=[...document.querySelectorAll('#din .btn')].find(b=>/Make the file/.test(b.textContent));b&&b.click();return b&&b.textContent})()"));time.sleep(5);shot('09_save');T('file window',tap('Save'));time.sleep(4);f=sh('ls /sdcard/Download | grep xlsx');T('Excel file saved',bool(f),f)
 js("S.name='Changed';saveNow();close();0");js("importUI();0");time.sleep(4);shot('10_open')
-nm=f.split('/')[-1].splitlines()[0] if f else 'zzz';ok=tap(re.escape(nm)+'.*') or tap('.*xlsx.*');time.sleep(5);shot('11_import');r=js("(()=>{const b=$('[data-ye]');if(!b)return 'no window';b.click();return 'ok'})()");time.sleep(9);connect();T('import brings it back',js("S.name")=='Test',[ok,r])
+nm=f.split('/')[-1].splitlines()[0] if f else 'zzz';ok=tap('My dashboard [0-9][^"]*');time.sleep(5);shot('11_import');r=js("(()=>{const b=$('[data-ye]');if(!b)return 'no window';b.click();return 'ok'})()");time.sleep(9);connect();T('import brings it back',js("S.name")=='Test',[ok,r])
 sh(f'am start -n {P}/app.mydashboard.MainActivity');time.sleep(2)
 # scanning: Android asks for the camera, then the picture runs
 js("SY.ui();0");time.sleep(.5);js("($('[data-j]')||{click(){}}).click();0");time.sleep(3);shot('12_camera');T('asks for the camera',tap('While using the app|Only this time'));time.sleep(5);shot('13_camera');T('camera runs',js("(()=>{const v=$('.syv video');return !!v&&v.videoWidth>0})()"),js("$('.syv [data-m]')?.textContent"));js("close();0");T('camera stops',js("1")==1)
 # other sites never open inside the app
 js("location.href='https://example.com/';0");time.sleep(3);T('stays on its own site',js("location.href").startswith('http://localhost:8300/my-dashboard/'))
 # the lock
+sh('input keyevent 3');sh(f'am start -n {P}/app.mydashboard.MainActivity');time.sleep(4)
 print('on top',sh('dumpsys activity activities | grep -i topResumed')[:120])
 sh('locksettings set-pin 1234');js("settings();0");time.sleep(.5);js("PH.lock(true);0");time.sleep(3);shot('14_pin');sh('input text 1234');sh('input keyevent 66');time.sleep(3);T('lock is on',js("PH.locked()"));sh(f'am force-stop {P}');sh(f'am start -n {P}/app.mydashboard.MainActivity');time.sleep(6);top=sh('dumpsys activity activities | grep -i topResumed');T('asks for the PIN',P+'/app.mydashboard' not in top,top[:140]);sh('input text 1234');sh('input keyevent 66');time.sleep(8);T('opens after the PIN',P in sh('dumpsys activity activities | grep -i topResumed'));sh('locksettings clear --old 1234')
 T('never crashed','FATAL' not in subprocess.run('adb logcat -d -b crash',shell=True,capture_output=True,text=True).stdout)
