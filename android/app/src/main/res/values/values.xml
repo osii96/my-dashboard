@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">My dashboard</string>
+    <string name="wait">Opening</string>
+    <string name="offline">The first time, the app needs the internet to fetch itself. After that it opens without it.</string>
+    <string name="retry">Try again</string>
+    <string name="locked">Your dashboard is locked</string>
+    <string name="unlock">Unlock</string>
+    <string name="channel">Reminders</string>
+    <string name="widget_about">The four numbers you picked, on your home screen</string>
+    <string name="widget_empty">Open the app once to fill this</string>
+    <color name="start">#07162c</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/start</item>
+        <item name="android:colorAccent">#0f6a5b</item>
+        <item name="android:forceDarkAllowed" xmlns:tools="http://schemas.android.com/tools" tools:targetApi="29">false</item>
+    </style>
+</resources>

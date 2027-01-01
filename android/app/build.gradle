@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+// No libraries at all: everything in the app is in this folder.
+android {
+    namespace 'app.mydashboard'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.mydashboard'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        once {
+            def f = System.getenv('KEY_FILE')
+            if (f) { storeFile file(f); storePassword System.getenv('KEY_PASS'); keyAlias 'app'; keyPassword System.getenv('KEY_PASS') }
+        }
+    }
+    buildTypes {
+        release { buildConfigField 'String', 'HOME', '"https://osii96.github.io/my-dashboard/"'; minifyEnabled false; if (System.getenv('KEY_FILE')) signingConfig signingConfigs.once }
+        debug { buildConfigField 'String', 'HOME', '"http://localhost:8300/my-dashboard/"'; applicationIdSuffix '.test' }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError false }
+    dependenciesInfo { includeInApk false; includeInBundle false }
+}

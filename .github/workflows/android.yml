@@ -1,0 +1,40 @@
+name: Android app
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', 'ci/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: android
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: site }
+      - name: Build
+        run: |
+          set -o pipefail
+          export JAVA_HOME="${JAVA_HOME_17_X64:-$JAVA_HOME}"
+          mkdir -p out
+          # The signing key is made for this one build and then thrown away, so there is no key for anyone to steal.
+          export KEY_FILE="$RUNNER_TEMP/once.jks" KEY_PASS="$(openssl rand -hex 24)"; echo "::add-mask::$KEY_PASS"
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$KEY_FILE" -storepass "$KEY_PASS" -keypass "$KEY_PASS" -alias app -keyalg RSA -keysize 3072 -validity 20000 -dname "CN=My dashboard" 2>/dev/null
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tail -60 | tee ../out/build.txt
+          rm -f "$KEY_FILE"
+          cp app/build/outputs/apk/release/app-release.apk ../out/my-dashboard.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../out/test.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --print-certs -v ../out/my-dashboard.apk | tee ../out/signature.txt
+          $BT/aapt2 dump badging ../out/my-dashboard.apk | tee ../out/badging.txt
+      - name: Try it on a phone
+        run: bash ci/emulator.sh 2>&1 | tee out/test.txt
+      - name: Keep the results
+        if: always()
+        run: |
+          rm -f out/test.apk; cd out
+          git init -q -b ci-results && git add . && git -c user.name=build -c user.email=build@localhost commit -qm "results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-results
