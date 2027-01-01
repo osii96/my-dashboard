@@ -5,6 +5,6 @@ let dayK=today();setInterval(()=>{if(document.hidden)return;if(today()!==dayK){d
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(HELLO&&Date.now()-HELLO.t>18e5)HELLO=null;if(today()!==dayK){dayK=today();dv=0;const m=turn();if(m)paintTheme();grid();send(stage());if(m)turnSay();DB.day(S)}live();head();paintTheme();send({t:'set',...light()})}});
 
 /* the same dashboard open twice: the newest change wins in both */
-DB.other(n=>{const put=()=>{if(dlg.open)return setTimeout(put,600);const f=fresh();for(const k in f)if(n[k]===undefined)n[k]=f[k];S=n;turn();paintTheme();nav();grid();head();send(stage())};put()},()=>{if(!_w)return false;saveNow();return true});
+let _oth=0;DB.other(()=>{if(_oth)return;const put=()=>{if(dlg.open){_oth=setTimeout(put,400);return}_oth=0;const n=DB.adopt(S);if(!n)return;const f=fresh();for(const k in f)if(n[k]===undefined)n[k]=f[k];S=n;turn();paintTheme();nav();grid();head();send(stage())};put()},()=>{if(!_w)return false;saveNow();return true});
 setTimeout(()=>{if(DB0.from)toast(`Your last save was damaged, so the copy from ${new Date(DB0.from).toLocaleDateString('en-GB',{day:'numeric',month:'long'})} is open`);else if(DB0.lost)toast('The last save could not be read. If you have an export file, import it in Settings.');else if(moved0)turnSay();DB.day(S);UP.ok()},2600);
 SY.boot();
