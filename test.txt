@@ -1,0 +1,202 @@
++ export PATH=/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'
++ sudo tee /etc/udev/rules.d/99-kvm.rules
++ sudo udevadm control --reload-rules
++ sudo udevadm trigger --name-match=kvm
++ export ANDROID_AVD_HOME=/home/runner/.android/avd
++ ANDROID_AVD_HOME=/home/runner/.android/avd
++ mkdir -p /home/runner/.android/avd
++ sleep 2
++ ls -la /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 16:58 /dev/kvm
++ df -h /
++ tail -1
+/dev/root       145G   60G   85G  42% /
++ IMG='system-images;android-35;google_apis;x86_64'
++ yes
++ sdkmanager --install emulator platform-tools 'system-images;android-35;google_apis;x86_64'
+yes: standard output: Broken pipe
++ echo no
++ avdmanager create avd -n p -k 'system-images;android-35;google_apis;x86_64' --device pixel_7 --force
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
++ emulator -list-avds
+p
++ echo disk.dataPartition.size=3G
++ adb start-server
++ EP=3315
++ emulator -avd p -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot -camera-back emulated -memory 4096
+++ seq 1 120
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
++ kill -0 3315
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' 1 = 1 ']'
++ break
++ tail -40 /tmp/emu.log
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAABMdivHlytHoLCobKIHZ10UJoFbzTMXy01EoiYPEBXlTUO39E+JczcT6uPDbeYi1kxv2RZUHHq6YwpWS863OQQLGx4lUJpwLWF6fdywjfHJNWlXpdTbQOOhvN4ZEEANoye49e3urY9zjErYIdeClp+xC+DEF8F5QU2bfYUSzdkD9iKIJtZ4vAo+vxDBK0Ws+m1kK1vwBMtXUIznIVMvVDSVmii9d4m0BmT//js3Nt2zCA8r4WxWh5EFx5Ba+jMewMBjWFnjoS1zC2n+6dTOrs75EPj1xfytAtPqpRsfx8ADZwaCdPYgzCy3tYjTrpMZKvST9J1wI1fC/Fbf+ibVFU30PwTzLvJRFQehdAz6QrWKyxwtBcQF6MlP33t5vPZlNQI9on5kO2KCOnA3pycffTXFKI0SLsN5ClasFJx1NJ6POdssI1hJ3Euqc9aH8WllcpmsLug0KzMjiD/Df1K8KvqZslsMIVfZ4vvRo3I11VBMTOjMtpCqWFbEWss2VtMUPGTJccSe27a73OY9sWZxETgmVDL2aJ/r9tS071u4f1uFWoLs8I9dSHcC2mb/VTlWYhNUr1GrbeplhIOu9S5DVNN6Eg7/ER2v5mOhwbNsFGiWoo8fTgs67rRe4QKrTlcc6APzlbdFLgFBrx3Vcpjb9vbRgosyVaFISCHVULFR6KBr6hBEjYgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=p
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f3eec601000 as it is in the protected range from 0x7f3dec600000 to 0x7f3eec800000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3315/jwks/54dfba1b-28a7-42eb-8d38-60209827696b/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3315/jwks/54dfba1b-28a7-42eb-8d38-60209827696b for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3315.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 26137 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
++ adb devices
+List of devices attached
+emulator-5554	device
+
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' 1 = 1 ']'
++ sleep 20
++ adb shell input keyevent 82
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put system screen_off_timeout 1800000
++ grep -i webview
++ adb shell cmd package list packages
+package:com.google.android.overlay.googlewebview
+package:com.google.android.webview
++ adb shell dumpsys webviewupdate
++ grep -i 'current webview'
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)
++ mkdir -p /tmp/www
++ ln -sfn /home/runner/work/my-dashboard/my-dashboard/site /tmp/www/my-dashboard
++ cd /tmp/www
++ python3 -m http.server 8300
++ adb reverse tcp:8300 tcp:8300
+8300
++ pip install -q websocket-client
++ timeout 1000 python3 -u ci/test.py
+Performing Streamed Install
+Success
+ok  page runs 
+ok  phone link on 
+ok  kept offline 
+ok  sync can run here true,true,true,Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36
+ok  own data 
+ok  insets 412,839,915,2.625,12px
+gl true,object
+ok  scrolls Janky frames: 45 (100.00%) | Janky frames (legacy): 45 (100.00%) | 50th percentile: 150ms | 90th percentile: 200ms | 95th percentile: 200ms | 99th percentile: 250ms
+ok  back closes the window 
+ok  back goes home 
+ok  asks for notifications 
+ok  reminders planned 
+ok  reminder shows with the app closed 
+ok  private on the lock screen 
+ok  widget shows your numbers ['0/4', 'Habits', '60,000', 'Safe to spend', '0', 'Savings', '–', 'Day score', '0/4', 'Habits', '60,000', 'Safe to spend']
+ok  widget is registered 
+ok  opens offline with data 
+8300
+made Make the file
+ok  file window 
+ok  Excel file saved My dashboard 2027-01-01.xlsx
+ok  import brings it back [True, 'ok']
+ok  asks for the camera 
+ok  camera runs Point it at the code
+ok  camera stops 
+ok  stays on its own site 
+on top topResumedActivity=ActivityRecord{cfe240e u0 app.mydashboard.test/app.mydashboard.MainActivity t9}
+ok  lock is on 
+ok  asks for the PIN topResumedActivity=ActivityRecord{9e3bbae u0 com.android.settings/.password.ConfirmDeviceCredentialActivity t11}
+ok  opens after the PIN 
+ok  never crashed 
+Performing Streamed Install
+Success
+real app on screen: topResumedActivity=ActivityRecord{f247c97 u0 app.mydashboard/.MainActivity t12}
+ok  nothing allowed for backup 
+0 problems []
++ R=0
++ adb logcat -d -t 400 '*:E'
++ adb emu kill
+OK: killing emulator, bye bye
+OK
++ adb kill-server
++ exit 0

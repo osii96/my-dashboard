@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=My dashboard
+V2 Signer: certificate SHA-256 digest: 6ef8d263032c2f10c2c4de31544566bd2f7150f91b6cd06ae0a5b7cd0afdb7a9
+V2 Signer: certificate SHA-1 digest: 7ced7734132f34de84510cb7f4b22bacd3d27122
+V2 Signer: certificate MD5 digest: 49309f1a7459c4dc61a40588068ded6d
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 3072
+V2 Signer: public key SHA-256 digest: 36276787859d516d1af27942f0fbfdf4a027942e6346d7c0196c7c3bad74fb15
+V2 Signer: public key SHA-1 digest: 7f9cb6643af93cf2abcb6588ac074bbfd5e3a8c0
+V2 Signer: public key MD5 digest: 233521f9ab866173db8f64add1c09ea3
