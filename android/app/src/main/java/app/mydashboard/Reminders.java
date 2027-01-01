@@ -29,7 +29,9 @@ public class Reminders extends BroadcastReceiver {
         AlarmManager m = c.getSystemService(AlarmManager.class); m.cancel(p);
         SharedPreferences s = c.getSharedPreferences("rem", 0); long done = s.getLong("done", 0), best = Long.MAX_VALUE;
         try { JSONArray a = new JSONArray(s.getString("j", "[]")); for (int i = 0; i < a.length(); i++) { long t = a.getJSONObject(i).getLong("t"); if (t > done && t < best) best = t; } } catch (Exception e) { return; }
-        if (best < Long.MAX_VALUE) m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, Math.max(best, System.currentTimeMillis() + 500), p);
+        if (best == Long.MAX_VALUE) return;
+        long at = Math.max(best, System.currentTimeMillis() + 500);
+        if (android.os.Build.VERSION.SDK_INT < 31 || m.canScheduleExactAlarms()) m.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p); else m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
     }
     @Override public void onReceive(Context c, Intent i) {
         channel(c);
