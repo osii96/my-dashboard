@@ -307,7 +307,7 @@ const lerp3=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
 let lost=false,TY=0;const upBg=c=>{if(still)bgSrc=c;else{[texA,texB]=[texB,texA];up(texB,c)}fade=!still&&cur&&cur.id===id?0:1};
 const repaint=()=>{if(lost)return;if(PIC[id])return paintK();P=mixPal(id,el,am);amb=n3(P.amb);const k=clamp(D,.6,ph?1.6:1.35),w=Math.round(W*k),h=Math.round(H*k);const c=cvs(w,h),g=c.getContext('2d');BG[id](g,w,h);upBg(c);cur={id,el,am,W,H}};
 const setSun=()=>{if(id==='lake'){crop();const x=el>-3?(am?(ph?.06:.17):(ph?.90:.80)):(ph?.80:.745);sun=[onC(x,0)[0]/W,.2]}else sun=[.5,.2]};
-const build=()=>{ph=!!baked||W/H<1;hor=id==='pond'?0:hk();setSun();place();if(PIC[id]){const w='s_'+id+(ph?'0':'1')+'.webp';if(kN!==w){kAt=null;kU={};U={};seed();kW=w;post({t:'need',at:w})}else{U=kU;seed();atlasSrc=kAt;upK()}}else{sheet();upAtlas();seed()}repaint()};
+const build=()=>{ph=!!baked||W/H<1;hor=id==='pond'?0:hk();setSun();place();if(PIC[id]){const w='s_'+id+(ph?'0':'1')+'.webp';if(kN!==w||!kAt){kAt=null;kU={};U={};seed();kW=w;post({t:'need',at:w})}else{U=kU;seed();atlasSrc=kAt;upK()}}else{sheet();upAtlas();seed()}repaint()};
 /* on a laptop the kite pictures are handed over by the page, ready decoded */
 let kN='',kW='',kAt=null,kU={},kBg={},kKey='';const hk=()=>{crop();return onC(0,KP[ph?'p':'d'].h)[1]/H},upK=()=>{if(!still){gl.bindTexture(gl.TEXTURE_2D,atlas);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,kAt);gl.generateMipmap(gl.TEXTURE_2D)}};
 const paintK=()=>{const k=keyOf(el,am),n='b_'+id+(ph?'0_':'1_')+k+'.jpg';P=mixPal(id,KEYS[k][0],!!KEYS[k][1]);amb=n3(P.amb);if(!kBg[n]){kKey=n;post({t:'need',bg:n});return}if(cur&&cur.id===id&&cur.k===n)return;kKey='';upBg(kBg[n]);cur={id,el,am,W,H,k:n}};

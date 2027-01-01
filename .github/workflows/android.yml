@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: android
+concurrency: { group: android, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
           $BT/apksigner verify --print-certs -v ../out/my-dashboard.apk | tee ../out/signature.txt
           $BT/aapt2 dump badging ../out/my-dashboard.apk | tee ../out/badging.txt
       - name: Try it on a phone
-        run: bash ci/emulator.sh 2>&1 | tee out/test.txt
+        run: timeout -k 20 1500 bash ci/emulator.sh > out/test.txt 2>&1 < /dev/null; grep -E '^(ok|BAD)' out/test.txt
       - name: Keep the results
         if: always()
         run: |
